@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "companyId": 1,
+    "candidateName": "Amir Tesfaye",
+    "candidatePhoto": "https://ui-avatars.com/api/?name=Amir+Tesfaye&background=4F46E5&color=fff&size=80",
+    "rating": 5,
+    "comment": "ABC Technology is a great place to work. The team is supportive, the work is challenging, and management actually listens to employees.",
+    "date": "2026-07-15"
+  },
+  {
+    "id": 2,
+    "companyId": 1,
+    "candidateName": "Liya Bekele",
+    "candidatePhoto": "https://ui-avatars.com/api/?name=Liya+Bekele&background=7C3AED&color=fff&size=80",
+    "rating": 4,
+    "comment": "Good culture and work-life balance. The interview process was professional and timely.",
+    "date": "2026-06-20"
+  },
+  {
+    "id": 3,
+    "companyId": 2,
+    "candidateName": "Dawit Haile",
+    "candidatePhoto": "https://ui-avatars.com/api/?name=Dawit+Haile&background=0D9488&color=fff&size=80",
+    "rating": 4,
+    "comment": "EthioBank offers excellent job security and benefits. The work environment is professional.",
+    "date": "2026-07-01"
+  }
+]

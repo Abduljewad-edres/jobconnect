@@ -1,0 +1,9 @@
+[
+  { "id": 1, "name": "Addis Ababa", "region": "Addis Ababa", "country": "Ethiopia" },
+  { "id": 2, "name": "Dire Dawa", "region": "Dire Dawa", "country": "Ethiopia" },
+  { "id": 3, "name": "Hawassa", "region": "Sidama", "country": "Ethiopia" },
+  { "id": 4, "name": "Bahir Dar", "region": "Amhara", "country": "Ethiopia" },
+  { "id": 5, "name": "Mekelle", "region": "Tigray", "country": "Ethiopia" },
+  { "id": 6, "name": "Adama", "region": "Oromia", "country": "Ethiopia" },
+  { "id": 7, "name": "Remote", "region": "Remote", "country": "Ethiopia" }
+]

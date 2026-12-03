@@ -1,0 +1,25 @@
+.tab-count { background: var(--bg-tertiary); color: var(--text-muted); font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: var(--radius-full); margin-left: 0.25rem; }
+
+.apps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+.app-card-header { display: flex; align-items: flex-start; gap: 0.875rem; margin-bottom: 1rem; }
+.app-card-info { flex: 1; }
+.app-card-info h3 { font-size: 0.9375rem; font-weight: 700; margin-bottom: 0.25rem; }
+.app-card-info p { font-size: 0.8125rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.3rem; }
+
+.app-card-meta { display: flex; gap: 1.25rem; font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 1rem; flex-wrap: wrap; }
+.app-card-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+.app-progress-track { display: flex; gap: 0; margin-bottom: 1rem; overflow-x: auto; }
+.progress-step { display: flex; flex-direction: column; align-items: center; flex: 1; gap: 0.25rem; font-size: 0.65rem; color: var(--text-muted); text-align: center; position: relative; }
+.progress-step::before { content: ''; position: absolute; top: 6px; left: 50%; width: 100%; height: 2px; background: var(--border); }
+.progress-step:first-child::before { display: none; }
+.progress-step.done .progress-dot { background: var(--primary); border-color: var(--primary); }
+.progress-step.done { color: var(--primary); }
+.progress-step.done::before { background: var(--primary); }
+.progress-step.rejected .progress-dot { background: var(--danger); border-color: var(--danger); }
+.progress-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border); background: var(--bg-primary); position: relative; z-index: 1; }
+
+.app-card-footer { padding-top: 0.75rem; border-top: 1px solid var(--border); display: flex; gap: 0.5rem; }
+
+@media (max-width: 768px) { .apps-grid { grid-template-columns: 1fr; } }

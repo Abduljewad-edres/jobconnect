@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "userId": 1,
+    "type": "application_update",
+    "title": "Application Shortlisted",
+    "message": "Your application for Frontend React Developer at ABC Technology has been shortlisted.",
+    "read": false,
+    "date": "2026-08-10",
+    "link": "/candidate/applications"
+  },
+  {
+    "id": 2,
+    "userId": 1,
+    "type": "interview_invite",
+    "title": "Interview Invitation",
+    "message": "You have been invited for an online interview on August 20, 2026 at 10:00 AM.",
+    "read": false,
+    "date": "2026-08-11",
+    "link": "/candidate/dashboard"
+  },
+  {
+    "id": 3,
+    "userId": 1,
+    "type": "application_rejected",
+    "title": "Application Update",
+    "message": "Your application for Full Stack Developer at ABC Technology was not successful this time.",
+    "read": true,
+    "date": "2026-08-09",
+    "link": "/candidate/applications"
+  }
+]

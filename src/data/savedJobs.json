@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1,
+    "candidateId": 1,
+    "jobId": 4,
+    "jobTitle": "General Practitioner (Doctor)",
+    "companyName": "Heal Hospitals",
+    "companyLogo": "https://ui-avatars.com/api/?name=Heal+Hospitals&background=EF4444&color=fff&size=80",
+    "location": "Addis Ababa",
+    "salaryMin": 30000,
+    "salaryMax": 50000,
+    "salaryCurrency": "ETB",
+    "savedDate": "2026-08-08"
+  },
+  {
+    "id": 2,
+    "candidateId": 1,
+    "jobId": 9,
+    "jobTitle": "Junior JavaScript Developer",
+    "companyName": "ABC Technology",
+    "companyLogo": "https://ui-avatars.com/api/?name=ABC+Technology&background=4F46E5&color=fff&size=80",
+    "location": "Addis Ababa",
+    "salaryMin": 15000,
+    "salaryMax": 22000,
+    "salaryCurrency": "ETB",
+    "savedDate": "2026-08-13"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "userId": 1,
+    "name": "Amir Tesfaye",
+    "email": "amir.tesfaye@email.com",
+    "phone": "+251 91 111 2233",
+    "location": "Addis Ababa",
+    "title": "Frontend React Developer",
+    "photo": "https://ui-avatars.com/api/?name=Amir+Tesfaye&background=4F46E5&color=fff&size=80",
+    "about": "Passionate frontend developer with 3 years of experience building modern web applications with React and TypeScript.",
+    "skills": ["React", "JavaScript", "TypeScript", "CSS", "Git", "REST APIs"],
+    "languages": [
+      { "name": "Amharic", "level": "Native" },
+      { "name": "English", "level": "Fluent" }
+    ],
+    "education": [
+      {
+        "id": 1,
+        "institution": "Addis Ababa University",
+        "degree": "BSc Computer Science",
+        "startYear": 2018,
+        "endYear": 2022,
+        "grade": "Very Good"
+      }
+    ],
+    "experience": [
+      {
+        "id": 1,
+        "company": "TechStart Ethiopia",
+        "title": "Junior Frontend Developer",
+        "startDate": "2022-06",
+        "endDate": "2023-12",
+        "current": false,
+        "description": "Built customer-facing React applications and maintained UI component library."
+      },
+      {
+        "id": 2,
+        "company": "Freelance",
+        "title": "Frontend Developer",
+        "startDate": "2024-01",
+        "endDate": null,
+        "current": true,
+        "description": "Working with various clients on web and mobile projects."
+      }
+    ],
+    "certifications": [
+      { "id": 1, "name": "Meta Frontend Developer Certificate", "issuer": "Coursera", "year": 2023 }
+    ],
+    "portfolio": ["https://amirtesfaye.dev", "https://github.com/amirtesfaye"],
+    "resume": "/resumes/amir-tesfaye-cv.pdf",
+    "profileComplete": 90
+  }
+]

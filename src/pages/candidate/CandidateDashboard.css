@@ -1,0 +1,44 @@
+.candidate-dashboard { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.dash-welcome {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+}
+.dash-welcome h1 { font-size: 1.5rem; font-weight: 800; }
+.dash-welcome p { color: var(--text-secondary); margin-top: 0.25rem; }
+
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.card-header-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.card-header-row h2 { font-size: 1rem; font-weight: 700; }
+.see-all { display: flex; align-items: center; gap: 0.25rem; font-size: 0.8125rem; color: var(--primary); font-weight: 600; }
+
+.app-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.app-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem; border-radius: var(--radius); border: 1px solid var(--border); }
+.app-item-info { flex: 1; min-width: 0; }
+
+.interview-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.interview-item { display: flex; align-items: center; gap: 0.875rem; padding: 0.75rem; border-radius: var(--radius); border: 1px solid var(--border); }
+.interview-date { text-align: center; background: var(--primary-light); color: var(--primary); border-radius: var(--radius-sm); padding: 0.375rem 0.625rem; min-width: 44px; }
+.iv-day { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1; }
+.iv-month { display: block; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; }
+
+.recommended-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.recommended-card { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: var(--radius); border: 1px solid var(--border); transition: var(--transition); text-decoration: none; }
+.recommended-card:hover { border-color: var(--primary); background: var(--primary-light); }
+
+@media (max-width: 1200px) { .dash-stats { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr; } .recommended-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .dash-stats { grid-template-columns: repeat(2, 1fr); } }

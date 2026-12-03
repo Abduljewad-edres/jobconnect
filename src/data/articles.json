@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "slug": "how-to-write-a-great-cv",
+    "title": "How to Write a Great CV",
+    "category": "Career Tips",
+    "author": "JobConnect Team",
+    "date": "2026-07-10",
+    "readTime": "5 min read",
+    "cover": "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&q=80",
+    "excerpt": "Your CV is your first impression. Learn how to make it stand out to recruiters in Ethiopia and beyond.",
+    "content": "A great CV is concise, well-structured and tailored to the job. Start with your contact information, then a professional summary. List your experience in reverse chronological order with measurable achievements. Keep it to 2 pages maximum. Use action verbs like 'built', 'managed', 'designed'. Proofread everything."
+  },
+  {
+    "id": 2,
+    "slug": "how-to-prepare-for-an-interview",
+    "title": "How to Prepare for a Job Interview",
+    "category": "Interview Tips",
+    "author": "JobConnect Team",
+    "date": "2026-07-15",
+    "readTime": "6 min read",
+    "cover": "https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=600&q=80",
+    "excerpt": "Preparation is the key to interview success. Here is a step-by-step guide to help you walk in with confidence.",
+    "content": "Research the company thoroughly before the interview. Prepare answers to common questions like 'Tell me about yourself' and 'Why do you want this role?'. Practice the STAR method for behavioral questions. Dress appropriately and arrive early. Prepare 3–5 questions to ask the interviewer. Follow up with a thank-you email within 24 hours."
+  },
+  {
+    "id": 3,
+    "slug": "essential-skills-for-software-developers",
+    "title": "Essential Skills for Software Developers in 2026",
+    "category": "Tech Careers",
+    "author": "JobConnect Team",
+    "date": "2026-08-01",
+    "readTime": "8 min read",
+    "cover": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80",
+    "excerpt": "The tech job market is evolving fast. Here are the skills every software developer needs right now.",
+    "content": "In 2026, top employers look for React, Node.js, Python, cloud skills (AWS/GCP), and DevOps knowledge. Soft skills like communication, problem-solving and teamwork are equally valued. Build a strong GitHub portfolio. Contribute to open source. Keep learning — the best developers never stop."
+  },
+  {
+    "id": 4,
+    "slug": "how-to-write-a-cover-letter",
+    "title": "How to Write a Compelling Cover Letter",
+    "category": "Career Tips",
+    "author": "JobConnect Team",
+    "date": "2026-08-05",
+    "readTime": "4 min read",
+    "cover": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600&q=80",
+    "excerpt": "A cover letter can be the difference between getting an interview and being ignored. Here's how to write one that works.",
+    "content": "Address the hiring manager by name if possible. Open with a strong hook that shows you understand their challenge. Explain specifically why you are a great fit — link your experience to their requirements. Show enthusiasm for the company. Close with a clear call to action. Keep it to one page."
+  },
+  {
+    "id": 5,
+    "slug": "finding-your-first-job-in-ethiopia",
+    "title": "How to Find Your First Job in Ethiopia",
+    "category": "Job Search",
+    "author": "JobConnect Team",
+    "date": "2026-08-08",
+    "readTime": "7 min read",
+    "cover": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&q=80",
+    "excerpt": "Just graduated? Here is a practical roadmap for landing your first job in the Ethiopian job market.",
+    "content": "Start by building your online presence: LinkedIn, GitHub or a personal portfolio. Attend job fairs at AAU, EiABC and other universities. Network through friends and former professors. Apply broadly but tailor each application. Consider internships or volunteer work to build experience. Use JobConnect to discover opportunities daily."
+  },
+  {
+    "id": 6,
+    "slug": "common-interview-questions",
+    "title": "20 Common Interview Questions and How to Answer Them",
+    "category": "Interview Tips",
+    "author": "JobConnect Team",
+    "date": "2026-08-12",
+    "readTime": "10 min read",
+    "cover": "https://images.unsplash.com/photo-1573497491208-6b1acb260507?w=600&q=80",
+    "excerpt": "Be ready for anything. These are the most common interview questions and the best strategies to answer them.",
+    "content": "1. Tell me about yourself — give a 2-minute professional summary. 2. Why this company? — show research. 3. What are your strengths? — give specific examples. 4. What is your biggest weakness? — show self-awareness and growth. 5. Where do you see yourself in 5 years? — show ambition aligned with the role. Practice these out loud before your interview."
+  }
+]

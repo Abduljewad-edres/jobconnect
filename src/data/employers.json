@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "userId": 2,
+    "name": "Selam Girma",
+    "email": "selam.girma@abctech.et",
+    "phone": "+251 91 555 7788",
+    "companyId": 1,
+    "title": "HR Manager",
+    "photo": "https://ui-avatars.com/api/?name=Selam+Girma&background=4F46E5&color=fff&size=80"
+  }
+]

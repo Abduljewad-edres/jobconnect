@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Hana Worku",
+    "title": "Software Engineer",
+    "company": "ABC Technology",
+    "photo": "https://ui-avatars.com/api/?name=Hana+Worku&background=4F46E5&color=fff&size=80",
+    "quote": "JobConnect helped me find my dream job in just 2 weeks. The platform is simple to use and the job listings are very relevant.",
+    "rating": 5
+  },
+  {
+    "id": 2,
+    "name": "Yonas Alemu",
+    "title": "HR Director",
+    "company": "EthioBank",
+    "photo": "https://ui-avatars.com/api/?name=Yonas+Alemu&background=0D9488&color=fff&size=80",
+    "quote": "We hired 3 excellent candidates through JobConnect. The quality of applicants is outstanding and the platform tools are very helpful.",
+    "rating": 5
+  },
+  {
+    "id": 3,
+    "name": "Meron Tadesse",
+    "title": "Marketing Specialist",
+    "company": "SkyRoute Logistics",
+    "photo": "https://ui-avatars.com/api/?name=Meron+Tadesse&background=F59E0B&color=fff&size=80",
+    "quote": "I love how easy it was to set up my profile and apply for jobs. The application tracker is a huge plus.",
+    "rating": 4
+  },
+  {
+    "id": 4,
+    "name": "Biruk Tesfaye",
+    "title": "Civil Engineer",
+    "company": "GreenBuild Engineering",
+    "photo": "https://ui-avatars.com/api/?name=Biruk+Tesfaye&background=16A34A&color=fff&size=80",
+    "quote": "JobConnect bridged the gap between talented graduates and great companies in Ethiopia. Highly recommended.",
+    "rating": 5
+  }
+]

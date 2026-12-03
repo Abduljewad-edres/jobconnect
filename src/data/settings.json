@@ -1,0 +1,43 @@
+{
+  "siteName": "JobConnect",
+  "tagline": "Connect. Apply. Grow.",
+  "description": "Ethiopia's smart job portal connecting talented candidates with great companies.",
+  "email": "hello@jobconnect.et",
+  "phone": "+251 11 234 5678",
+  "address": "Bole Road, Addis Ababa, Ethiopia",
+  "socialMedia": {
+    "facebook": "https://facebook.com/jobconnectet",
+    "twitter": "https://twitter.com/jobconnectet",
+    "linkedin": "https://linkedin.com/company/jobconnectet",
+    "telegram": "https://t.me/jobconnectet"
+  },
+  "stats": {
+    "totalJobs": 654,
+    "totalCompanies": 128,
+    "totalCandidates": 12400,
+    "totalApplications": 38500,
+    "successfulHires": 4200
+  },
+  "faq": [
+    {
+      "q": "Is JobConnect free for job seekers?",
+      "a": "Yes, JobConnect is completely free for candidates. Create an account, build your profile and apply to jobs at no cost."
+    },
+    {
+      "q": "How do I post a job as an employer?",
+      "a": "Register as an employer, create your company profile, and use the 'Post a Job' feature from your dashboard."
+    },
+    {
+      "q": "Can I apply without uploading a CV?",
+      "a": "You can use our built-in Resume Builder to create a CV directly on the platform, or upload your own PDF."
+    },
+    {
+      "q": "How long does it take to hear back after applying?",
+      "a": "Response times vary by employer. You can track your application status in real time from your dashboard."
+    },
+    {
+      "q": "Is my personal data safe on JobConnect?",
+      "a": "We take data privacy seriously. Your information is only shared with employers you apply to."
+    }
+  ]
+}

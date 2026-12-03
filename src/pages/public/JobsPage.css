@@ -1,0 +1,24 @@
+.jobs-page-header {
+  background: linear-gradient(135deg, #1E1B4B, #312E81);
+  padding: 3rem 0;
+  color: white;
+}
+.jobs-page-header h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+.jobs-page-header p { color: #C7D2FE; margin-bottom: 1.5rem; }
+
+.jobs-page-body { padding: 2.5rem 0; }
+
+.jobs-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.results-count { font-size: 0.9375rem; color: var(--text-secondary); }
+.results-count strong { color: var(--text-primary); font-weight: 700; }
+
+.jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

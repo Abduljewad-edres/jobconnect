@@ -1,0 +1,12 @@
+[
+  { "id": 1, "name": "Information Technology", "slug": "information-technology", "icon": "Monitor", "description": "Software, hardware, networking, and tech roles", "jobCount": 142 },
+  { "id": 2, "name": "Engineering", "slug": "engineering", "icon": "Settings", "description": "Civil, mechanical, electrical and industrial engineering", "jobCount": 89 },
+  { "id": 3, "name": "Finance", "slug": "finance", "icon": "DollarSign", "description": "Accounting, banking, investment and financial services", "jobCount": 67 },
+  { "id": 4, "name": "Healthcare", "slug": "healthcare", "icon": "Heart", "description": "Medical, nursing, pharmacy and health services", "jobCount": 54 },
+  { "id": 5, "name": "Education", "slug": "education", "icon": "BookOpen", "description": "Teaching, training and academic positions", "jobCount": 48 },
+  { "id": 6, "name": "Marketing", "slug": "marketing", "icon": "TrendingUp", "description": "Digital marketing, branding, and communications", "jobCount": 61 },
+  { "id": 7, "name": "Sales", "slug": "sales", "icon": "ShoppingBag", "description": "Sales representative, business development", "jobCount": 73 },
+  { "id": 8, "name": "Agriculture", "slug": "agriculture", "icon": "Leaf", "description": "Farming, agribusiness, and agricultural tech", "jobCount": 29 },
+  { "id": 9, "name": "Hospitality", "slug": "hospitality", "icon": "Coffee", "description": "Hotel, tourism, food and beverage", "jobCount": 35 },
+  { "id": 10, "name": "Administration", "slug": "administration", "icon": "Briefcase", "description": "Office management, HR, and administrative support", "jobCount": 56 }
+]
