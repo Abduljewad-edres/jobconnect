@@ -53,7 +53,7 @@ export default function HomePage() {
       <section className="hero-section">
         <div className="container">
           <div className="hero-content">
-            <span className="hero-label">🇪🇹 Ethiopia's #1 Job Portal</span>
+            <span className="hero-label"></span>
             <h1>Find Your Dream Job <br />in <span className="hero-highlight">Ethiopia</span></h1>
             <p>Connect with top companies, discover thousands of opportunities, and take the next step in your career — all in one place.</p>
             <SearchBar />
