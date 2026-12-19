@@ -131,3 +131,10 @@
 }
 .role-btn.active svg, .role-btn.active span { color: var(--primary); }
 .role-btn:hover { border-color: var(--primary); }
+
+@media (max-width: 480px) {
+  .auth-card { padding: 1.75rem 1.25rem; border-radius: var(--radius-lg); }
+  .auth-options { flex-wrap: wrap; gap: 0.5rem; }
+  .demo-btns { flex-wrap: wrap; }
+  .role-selector { grid-template-columns: 1fr; }
+}

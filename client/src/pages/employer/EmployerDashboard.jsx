@@ -49,7 +49,7 @@ export default function EmployerDashboard() {
       </div>
 
       {/* Stats */}
-      <div className="dash-stats-grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+      <div className="dash-stats-grid">
         <StatCard icon={<Briefcase size={20} />} value={jobs.length}        label="Active Jobs"      color="primary" />
         <StatCard icon={<Users size={20} />}     value={apps.length}        label="Total Applicants" color="teal" />
         <StatCard icon={<TrendingUp size={20} />} value={shortlisted}       label="Shortlisted"      color="warning" />

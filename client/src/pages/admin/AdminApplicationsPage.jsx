@@ -71,7 +71,7 @@ export default function AdminApplicationsPage() {
           <p>{apps.length === 0 ? 'Applications will appear here once candidates apply.' : 'Try a different filter or search.'}</p>
         </div>
       ) : (
-        <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+        <div className="card table-scroll" style={{ padding: 0 }}>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ background: 'var(--bg-secondary)', borderBottom: '1px solid var(--border)' }}>

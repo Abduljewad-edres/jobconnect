@@ -82,7 +82,7 @@ export default function PostJobPage() {
       <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div className="card">
           <h2 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1.25rem' }}>Basic Information</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="responsive-grid-2">
             <Field label="Job Title" required error={errors.title}>
               <input className="form-input" value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Frontend React Developer" />
             </Field>
@@ -121,7 +121,7 @@ export default function PostJobPage() {
 
         <div className="card">
           <h2 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1.25rem' }}>Compensation</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
+          <div className="responsive-grid-3">
             <Field label="Min Salary (ETB)">
               <input type="number" className="form-input" value={form.salaryMin} onChange={e => set('salaryMin', e.target.value)} placeholder="e.g. 20000" />
             </Field>

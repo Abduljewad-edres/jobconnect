@@ -41,8 +41,14 @@
   .team-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
+  .about-hero { padding: 3.25rem 0; }
+  .mv-card { padding: 2rem 1.25rem; }
   .about-stats { grid-template-columns: 1fr 1fr; }
   .mv-grid { grid-template-columns: 1fr; }
   .values-grid { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 400px) {
+  .about-stats,
+  .team-grid { grid-template-columns: 1fr; }
 }

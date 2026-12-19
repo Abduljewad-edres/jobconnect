@@ -81,7 +81,9 @@
 }
 
 @media (max-width: 640px) {
-  .search-bar--hero {
+  .search-bar,
+  .search-bar--hero,
+  .search-bar--page {
     flex-direction: column;
     border-radius: var(--radius-xl);
     padding: 0.875rem;
@@ -90,9 +92,10 @@
   .search-divider { display: none; }
   .search-field {
     width: 100%;
+    min-width: 0;
     border-bottom: 1px solid var(--border);
     padding-bottom: 0.625rem;
   }
-  .search-field:last-of-type { border-bottom: none; }
+  .search-field:last-of-type { border-bottom: none; padding-bottom: 0.25rem; }
   .search-btn { width: 100%; justify-content: center; }
 }

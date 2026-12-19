@@ -74,7 +74,7 @@ export default function AdminReportsPage() {
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+      <div className="responsive-grid-2" style={{ gap: '1.25rem' }}>
         <div className="card">
           <h3 style={{ fontWeight: 700, marginBottom: '1.25rem' }}>Jobs by Category</h3>
           {categoryData.length === 0 ? <Empty /> : (

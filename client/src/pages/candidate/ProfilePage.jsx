@@ -166,7 +166,7 @@ export default function ProfilePage() {
                   <div key={exp.id} className="timeline-item" style={{ marginBottom: '1rem' }}>
                     <div className="timeline-dot" />
                     <div style={{ flex: 1 }}>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                      <div className="responsive-grid-2" style={{ gap: '0.5rem', marginBottom: '0.5rem' }}>
                         <input className="form-input" value={exp.title} onChange={e => updateExp(exp.id, 'title', e.target.value)} placeholder="Job Title" />
                         <input className="form-input" value={exp.company} onChange={e => updateExp(exp.id, 'company', e.target.value)} placeholder="Company" />
                         <input className="form-input" value={exp.startDate} onChange={e => updateExp(exp.id, 'startDate', e.target.value)} placeholder="Start (e.g. 2022)" />
@@ -191,7 +191,7 @@ export default function ProfilePage() {
                   <div key={edu.id} className="timeline-item" style={{ marginBottom: '1rem' }}>
                     <div className="timeline-dot" />
                     <div style={{ flex: 1 }}>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
+                      <div className="responsive-grid-2" style={{ gap: '0.5rem' }}>
                         <input className="form-input" value={edu.degree} onChange={e => updateEdu(edu.id, 'degree', e.target.value)} placeholder="Degree" />
                         <input className="form-input" value={edu.institution} onChange={e => updateEdu(edu.id, 'institution', e.target.value)} placeholder="Institution" />
                         <input className="form-input" value={edu.startYear} onChange={e => updateEdu(edu.id, 'startYear', e.target.value)} placeholder="Start Year" />

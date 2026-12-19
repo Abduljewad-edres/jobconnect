@@ -12,6 +12,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-bottom: 1.25rem;
 }
 .results-count { font-size: 0.9375rem; color: var(--text-secondary); }
@@ -21,4 +23,10 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .jobs-page-header { padding: 2.25rem 0; }
+  .jobs-page-header h1 { font-size: 1.5rem; }
+  .jobs-page-body { padding: 1.5rem 0 2.5rem; }
 }

@@ -69,7 +69,7 @@ export default function EmployerJobsPage() {
           <Link to="/employer/jobs/create" className="btn btn-primary" style={{ marginTop: '0.75rem' }}>Post a Job</Link>
         </div>
       ) : (
-        <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+        <div className="card table-scroll" style={{ padding: 0 }}>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ background: 'var(--bg-secondary)', borderBottom: '1px solid var(--border)' }}>

@@ -1048,14 +1048,15 @@
   .home-page .jobs-grid { grid-template-columns: repeat(2, 1fr); }
   .home-page .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .home-page .stats-grid .stat-item:nth-child(2) { border-right: none; }
+  .home-page .stats-grid .stat-item:nth-child(-n+2) { border-bottom: 1px solid var(--hp-border-soft); }
   .home-page .companies-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 768px) {
-  .home-page .hero-section { padding: 2.25rem 0 4.5rem; }
+  .home-page .hero-section { padding: 2rem 0 4rem; }
   .hero-stage { grid-template-columns: 1fr; }
-  .hero-portrait-wrap { max-width: 280px; }
-  .hero-story-card { min-height: 350px; }
+  .hero-portrait-wrap { max-width: 260px; }
+  .hero-story-card { min-height: 340px; }
   .home-page .categories-grid { grid-template-columns: repeat(2, 1fr); }
   .home-page .jobs-grid { grid-template-columns: 1fr; }
   .home-page .how-grid { grid-template-columns: 1fr; }
@@ -1070,6 +1071,10 @@
     flex-direction: column;
     width: 100%;
   }
+  .home-page .cta-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
   .home-page .section-header-flex {
     flex-direction: column;
     align-items: flex-start;
@@ -1078,12 +1083,30 @@
 }
 
 @media (max-width: 640px) {
+  .home-page .hero-section { padding: 1.75rem 0 3rem; }
+  .home-page .stats-section { margin-top: 0; padding-top: 1.25rem; }
+  .hero-center-headline { font-size: 1.35rem; letter-spacing: 0.08em; }
+  .hero-center-subtitle { letter-spacing: 0.12em; font-size: 0.7rem; }
   .home-page .search-bar--hero .search-field {
     border-bottom-color: rgba(255, 255, 255, 0.16);
   }
 }
 
 @media (max-width: 480px) {
-  .home-page .stats-grid { grid-template-columns: 1fr 1fr; }
-  .home-page .categories-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-left-frame { padding: 1.5rem 1.25rem; }
+  .hero-frame-title { font-size: 1.25rem; letter-spacing: 0.14em; }
+  .hero-brand-wordmark { font-size: 1.05rem; letter-spacing: 0.14em; }
+  .hero-brand-domain { letter-spacing: 0.18em; }
+  .hero-story-copy h3 { font-size: 1.1rem; letter-spacing: 0.16em; }
+  .home-page .stat-item { padding: 1.25rem 0.75rem; }
+  .home-page .stat-item-value { font-size: 1.5rem; }
+  .home-page .category-card { padding: 1.15rem 0.75rem; }
+  .home-page .cta-inner h2 { font-size: 1.45rem; letter-spacing: 0.07em; }
+}
+
+@media (max-width: 360px) {
+  .home-page .stats-grid { grid-template-columns: 1fr; }
+  .home-page .stats-grid .stat-item { border-right: none; border-bottom: 1px solid var(--hp-border-soft); }
+  .home-page .stats-grid .stat-item:last-child { border-bottom: none; }
+  .home-page .categories-grid { grid-template-columns: 1fr; }
 }

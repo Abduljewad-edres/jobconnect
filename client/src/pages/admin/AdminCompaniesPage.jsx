@@ -139,7 +139,7 @@ export default function AdminCompaniesPage() {
           <RefreshCw size={24} style={{ animation:'spin 1s linear infinite', color:'var(--text-muted)' }} />
         </div>
       ) : (
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill, minmax(300px, 1fr))', gap:'1rem' }}>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap:'1rem' }}>
           {filtered.map(c => (
             <div key={c._id} className="card" style={{ display:'flex', flexDirection:'column', gap:'0.875rem' }}>
               <div style={{ display:'flex', gap:'0.875rem', alignItems:'center' }}>
@@ -186,7 +186,7 @@ export default function AdminCompaniesPage() {
             <form onSubmit={handleSave} noValidate style={{ display:'flex', flexDirection:'column', gap:'1.25rem' }}>
               <div>
                 {sec('Basic Information')}
-                <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'0.875rem' }}>
+                <div className="responsive-grid-2" style={{ gap:'0.875rem' }}>
                   <F label="Company Name" req err={errors.name}>
                     <input className="form-input" value={form.name} onChange={e => set('name', e.target.value)} placeholder="e.g. ABC Technology" />
                   </F>
@@ -213,7 +213,7 @@ export default function AdminCompaniesPage() {
 
               <div>
                 {sec('Contact & Links')}
-                <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'0.875rem' }}>
+                <div className="responsive-grid-2" style={{ gap:'0.875rem' }}>
                   <F label="Website"><input className="form-input" value={form.website} onChange={e => set('website', e.target.value)} placeholder="https://company.et" /></F>
                   <F label="Email"><input type="email" className="form-input" value={form.email} onChange={e => set('email', e.target.value)} placeholder="hr@company.et" /></F>
                   <F label="Phone"><input className="form-input" value={form.phone} onChange={e => set('phone', e.target.value)} placeholder="+251 91 234 5678" /></F>
@@ -222,7 +222,7 @@ export default function AdminCompaniesPage() {
 
               <div>
                 {sec('Media')}
-                <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'0.875rem' }}>
+                <div className="responsive-grid-2" style={{ gap:'0.875rem' }}>
                   <F label="Logo URL"><input className="form-input" value={form.logo} onChange={e => set('logo', e.target.value)} placeholder="https://..." /></F>
                   <F label="Cover Image URL"><input className="form-input" value={form.cover} onChange={e => set('cover', e.target.value)} placeholder="https://..." /></F>
                 </div>
