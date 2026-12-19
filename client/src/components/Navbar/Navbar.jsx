@@ -83,10 +83,10 @@ export default function Navbar() {
               )}
             </div>
           ) : (
-            <>
+            <div className="navbar-auth-btns">
               <Link to="/login" className="btn btn-ghost btn-sm">Sign In</Link>
-              <Link to="/register" className="btn btn-primary btn-sm">Get Started</Link>
-            </>
+              <Link to="/register" className="btn btn-primary btn-sm">Register</Link>
+            </div>
           )}
 
           <button className="hamburger" onClick={() => setMenuOpen(o => !o)} aria-label="Menu">
@@ -106,7 +106,7 @@ export default function Navbar() {
           {!user && (
             <div className="mobile-auth">
               <Link to="/login" className="btn btn-ghost w-full" onClick={() => setMenuOpen(false)}>Sign In</Link>
-              <Link to="/register" className="btn btn-primary w-full" onClick={() => setMenuOpen(false)}>Get Started</Link>
+              <Link to="/register" className="btn btn-primary w-full" onClick={() => setMenuOpen(false)}>Register</Link>
             </div>
           )}
         </div>

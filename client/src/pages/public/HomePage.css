@@ -275,16 +275,13 @@
   object-fit: cover;
   object-position: center top;
   mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(ellipse 68% 74% at 50% 45%, #000 52%, transparent 98%);
-  mask-image: radial-gradient(ellipse 68% 74% at 50% 45%, #000 52%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 56% 62% at 50% 47%, #000 34%, rgba(0, 0, 0, 0.55) 58%, transparent 80%);
+  mask-image: radial-gradient(ellipse 56% 62% at 50% 47%, #000 34%, rgba(0, 0, 0, 0.55) 58%, transparent 80%);
   filter: contrast(1.06) saturate(1.12);
 }
 
 .hero-portrait-fade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 62%, rgba(6, 9, 25, 0.92) 100%);
-  pointer-events: none;
+  display: none;
 }
 
 .hero-swatches {
