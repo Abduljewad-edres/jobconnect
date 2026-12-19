@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle, Users, Briefcase, Building2, TrendingUp, Star, ChevronRight } from 'lucide-react';
+import { ArrowRight, Users, Briefcase, Building2, TrendingUp, Star } from 'lucide-react';
 import SearchBar from '../../components/SearchBar/SearchBar';
 import JobCard from '../../components/JobCard/JobCard';
 import CompanyCard from '../../components/CompanyCard/CompanyCard';
@@ -8,6 +8,7 @@ import { jobsAPI, companiesAPI, categoriesAPI } from '../../services/api';
 import categoriesData from '../../data/categories.json';
 import testimonialsData from '../../data/testimonials.json';
 import settingsData from '../../data/settings.json';
+import heroPortrait from '../../assets/hero-portrait.jpg';
 import './HomePage.css';
 
 // Icon mapping: icon name → emoji (used for the category cards on the homepage)
@@ -21,11 +22,62 @@ const CATEGORY_ICONS = {
 const NAME_ICON_MAP = {};
 categoriesData.forEach(c => { NAME_ICON_MAP[c.name] = CATEGORY_ICONS[c.icon] || '💼'; });
 
+const HERO_SLIDES = [
+  {
+    headline: ['FIND YOUR', 'NEXT TOP', 'CAREER'],
+    ctaText: 'EXPLORE JOBS!',
+    to: '/jobs',
+  },
+  {
+    headline: ['HIRE TOP', 'TALENT', 'WITH EASE'],
+    ctaText: 'POST A JOB!',
+    to: '/employer/jobs/create',
+  },
+  {
+    headline: ['DISCOVER', 'LEADING', 'COMPANIES'],
+    ctaText: 'ALL COMPANIES!',
+    to: '/companies',
+  },
+  {
+    headline: ['LAUNCH', 'YOUR SMART', 'PROFILE'],
+    ctaText: 'JOIN FREE!',
+    to: '/register',
+  },
+];
+
+function BrandMark({ className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 40 28"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M5 20V8.5C5 6.567 6.567 5 8.5 5H11.5C12.7 5 13.816 5.616 14.455 6.633L21.545 17.867C22.184 18.884 23.3 19.5 24.5 19.5H27.5C29.433 19.5 31 17.933 31 16V8"
+        stroke="currentColor"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 12V19.5C9 21.433 10.567 23 12.5 23H15.5C16.7 23 17.816 22.384 18.455 21.367L25.545 10.133C26.184 9.116 27.3 8.5 28.5 8.5H31.5C33.433 8.5 35 10.067 35 12V20"
+        stroke="currentColor"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.78"
+      />
+    </svg>
+  );
+}
+
 export default function HomePage() {
   const [featuredJobs, setFeaturedJobs] = useState([]);
   const [topCompanies, setTopCompanies] = useState([]);
+  const [activeSlide, setActiveSlide] = useState(0);
   const [categoryCards, setCategoryCards] = useState(
-    // Start with the static JSON so the page renders instantly
     categoriesData.map(cat => ({ name: cat.name, jobCount: cat.jobCount, icon: NAME_ICON_MAP[cat.name] || '💼' }))
   );
   const { stats } = settingsData;
@@ -33,7 +85,6 @@ export default function HomePage() {
   useEffect(() => {
     jobsAPI.getAll({ featured: 'true', limit: 6 }).then(d => setFeaturedJobs(d.jobs || [])).catch(() => {});
     companiesAPI.getAll().then(d => setTopCompanies((d.companies || []).slice(0, 6))).catch(() => {});
-    // Fetch live categories from the server (includes admin-created ones)
     categoriesAPI.getAll()
       .then(d => {
         if (d.categories?.length) {
@@ -44,31 +95,176 @@ export default function HomePage() {
           })));
         }
       })
-      .catch(() => {}); // keep static fallback
+      .catch(() => {});
   }, []);
+
+  const currentSlide = HERO_SLIDES[activeSlide];
 
   return (
     <div className="home-page">
       {/* Hero */}
       <section className="hero-section">
-        <div className="container">
-          <div className="hero-content">
-            <span className="hero-label"></span>
-            <h1>Find Your Dream Job <br />in <span className="hero-highlight">Ethiopia</span></h1>
-            <p>Connect with top companies, discover thousands of opportunities, and take the next step in your career — all in one place.</p>
-            <SearchBar />
-            <div className="hero-tags">
-              <span>Popular:</span>
-              {['React Developer', 'Accountant', 'Nurse', 'Teacher', 'Sales Rep'].map(tag => (
-                <Link key={tag} to={`/jobs?search=${tag}`} className="hero-tag">{tag}</Link>
-              ))}
+        <div className="hero-ambient" aria-hidden="true">
+          <div className="hero-glow hero-glow--blue" />
+          <div className="hero-glow hero-glow--magenta" />
+          <div className="hero-glow hero-glow--violet" />
+          <div className="hero-grid-overlay" />
+        </div>
+
+        <div className="container hero-stage">
+          {/* Left Architectural Stat Frame */}
+          <aside className="hero-left-frame">
+            <div className="hero-frame-top">
+              <BrandMark className="hero-emblem" />
+              <span className="hero-micro-tag">ETHIOPIA&apos;S #1 PORTAL</span>
+              <h2 className="hero-frame-title">
+                HIRE TOP
+                <br />
+                TALENT
+                <br />
+                WITH EASE
+              </h2>
+            </div>
+
+            <div className="hero-frame-divider" />
+
+            <div className="hero-frame-metric">
+              <div className="hero-metric-number">{stats.totalJobs.toLocaleString()}+</div>
+              <p className="hero-metric-sub">
+                ACTIVE JOBS
+                <br />
+                UPDATED DAILY
+              </p>
+            </div>
+
+            <div className="hero-frame-divider" />
+
+            <div className="hero-frame-trust">
+              <div className="hero-avatar-stack">
+                {testimonialsData.slice(0, 4).map(t => (
+                  <img key={t.id} src={t.photo} alt={t.name} className="hero-stack-avatar" />
+                ))}
+              </div>
+              <p className="hero-trust-title">{stats.totalCandidates.toLocaleString()}+ SEEKERS</p>
+              <p className="hero-trust-sub">ACROSS ETHIOPIA</p>
+              <p className="hero-trust-caption">CONNECTING WITH {stats.totalCompanies}+ COMPANIES</p>
+              <div className="hero-rating-row">
+                <Star size={14} fill="#FBBF24" color="#FBBF24" />
+                <span className="hero-rating-score">4.9</span>
+                <span className="hero-rating-label">RATING</span>
+              </div>
+            </div>
+          </aside>
+
+          {/* Center Focal Stage */}
+          <div className="hero-center-stage">
+            <div className="hero-brand-lockup">
+              <div className="hero-brand-wordmark">
+                <span>JOB</span>
+                <BrandMark className="hero-wordmark-icon" />
+                <span>CONNECT</span>
+              </div>
+              <span className="hero-brand-domain">JOBCONNECT.ET</span>
+            </div>
+
+            <div className="hero-portrait-wrap">
+              <img
+                src={heroPortrait}
+                alt="Ethiopian career talent portrait"
+                className="hero-portrait-img"
+              />
+              <div className="hero-portrait-fade" aria-hidden="true" />
+            </div>
+
+            <div className="hero-swatches" aria-hidden="true">
+              <span className="swatch swatch-dark" />
+              <span className="swatch swatch-violet" />
+              <span className="swatch swatch-magenta" />
+              <span className="swatch swatch-blue" />
+            </div>
+
+            <h1 className="hero-center-headline">
+              FIND YOUR DREAM JOB IN <span className="hero-highlight">ETHIOPIA</span>
+            </h1>
+
+            <p className="hero-center-subtitle">
+              OPTIMIZING RECRUITMENT &amp; CAREER DISCOVERY ACROSS TOP COMPANIES
+            </p>
+
+            <div className="hero-search-wrap">
+              <SearchBar />
+              <div className="hero-tags">
+                <span>Popular:</span>
+                {['React Developer', 'Accountant', 'Nurse', 'Teacher', 'Sales Rep'].map(tag => (
+                  <Link key={tag} to={`/jobs?search=${tag}`} className="hero-tag">{tag}</Link>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-        <div className="hero-bg-shapes">
-          <div className="shape shape-1" />
-          <div className="shape shape-2" />
-          <div className="shape shape-3" />
+
+          {/* Right Story Showcase Card */}
+          <aside className="hero-right-column">
+            <div className="hero-meta-row">
+              <span>CAREER</span>
+              <span>JOBCONNECT</span>
+            </div>
+
+            <div className="hero-story-card">
+              <div className="hero-story-bars" role="tablist" aria-label="Featured career highlights">
+                {HERO_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.ctaText}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeSlide === idx}
+                    aria-label={slide.headline.join(' ')}
+                    className={`hero-story-bar ${activeSlide === idx ? 'is-active' : ''}`}
+                    onClick={() => setActiveSlide(idx)}
+                  />
+                ))}
+              </div>
+
+              <div className="hero-story-silhouette" aria-hidden="true">
+                <svg viewBox="0 0 260 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M210 360C210 360 228 292 212 246C201 215 173 206 169 182C167 170 183 158 188 140C196 112 190 74 166 54C144 36 105 38 86 64C71 84 74 111 66 126C60 137 51 143 53 150C55 156 64 159 64 164C64 170 59 173 61 178C63 182 67 183 67 188C67 195 66 204 75 208C86 213 102 211 107 222C112 234 94 252 72 269C42 292 28 360 28 360H210Z"
+                    fill="#040511"
+                    fillOpacity="0.92"
+                  />
+                </svg>
+              </div>
+
+              <div className="hero-story-body">
+                <BrandMark className="hero-story-emblem" />
+
+                <div className="hero-story-copy">
+                  <h3>
+                    {currentSlide.headline.map(line => (
+                      <span key={line} className="hero-story-line">{line}</span>
+                    ))}
+                  </h3>
+                </div>
+
+                <div className="hero-story-actions">
+                  <Link to={currentSlide.to} className="hero-story-link">
+                    {currentSlide.ctaText}
+                  </Link>
+                  <Link
+                    to={currentSlide.to}
+                    className="hero-story-circle-btn"
+                    aria-label={currentSlide.ctaText}
+                  >
+                    <ArrowRight size={20} />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="hero-meta-row hero-meta-row--bottom">
+              <span>2026</span>
+              <span>JOBCONNECT</span>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -76,10 +272,10 @@ export default function HomePage() {
       <section className="stats-section">
         <div className="container stats-grid">
           {[
-            { icon: <Briefcase size={24} />, value: stats.totalJobs.toLocaleString() + '+', label: 'Active Jobs' },
-            { icon: <Building2 size={24} />, value: stats.totalCompanies.toLocaleString() + '+', label: 'Companies' },
-            { icon: <Users size={24} />, value: stats.totalCandidates.toLocaleString() + '+', label: 'Job Seekers' },
-            { icon: <TrendingUp size={24} />, value: stats.successfulHires.toLocaleString() + '+', label: 'Successful Hires' },
+            { icon: <Briefcase size={22} />, value: stats.totalJobs.toLocaleString() + '+', label: 'Active Jobs' },
+            { icon: <Building2 size={22} />, value: stats.totalCompanies.toLocaleString() + '+', label: 'Companies' },
+            { icon: <Users size={22} />, value: stats.totalCandidates.toLocaleString() + '+', label: 'Job Seekers' },
+            { icon: <TrendingUp size={22} />, value: stats.successfulHires.toLocaleString() + '+', label: 'Successful Hires' },
           ].map((s, i) => (
             <div key={i} className="stat-item">
               <div className="stat-item-icon">{s.icon}</div>
@@ -91,7 +287,7 @@ export default function HomePage() {
       </section>
 
       {/* Categories */}
-      <section className="section">
+      <section className="section home-section home-section--deep">
         <div className="container">
           <div className="section-header">
             <span className="section-label">Explore by Field</span>
@@ -111,14 +307,16 @@ export default function HomePage() {
       </section>
 
       {/* Featured Jobs */}
-      <section className="section" style={{ background: 'var(--bg-secondary)' }}>
+      <section className="section home-section home-section--elevated">
         <div className="container">
           <div className="section-header-flex">
             <div>
               <span className="section-label">Hand-picked for you</span>
               <h2>Featured Jobs</h2>
             </div>
-            <Link to="/jobs" className="btn btn-outline btn-sm">View All Jobs <ArrowRight size={14} /></Link>
+            <Link to="/jobs" className="btn btn-outline btn-sm home-outline-btn">
+              View All Jobs <ArrowRight size={14} />
+            </Link>
           </div>
           <div className="jobs-grid">
             {featuredJobs.map(job => <JobCard key={job._id || job.id} job={job} />)}
@@ -127,7 +325,7 @@ export default function HomePage() {
       </section>
 
       {/* How it works */}
-      <section className="section">
+      <section className="section home-section home-section--deep">
         <div className="container">
           <div className="section-header">
             <span className="section-label">Simple Steps</span>
@@ -151,14 +349,16 @@ export default function HomePage() {
       </section>
 
       {/* Top Companies */}
-      <section className="section" style={{ background: 'var(--bg-secondary)' }}>
+      <section className="section home-section home-section--elevated">
         <div className="container">
           <div className="section-header-flex">
             <div>
               <span className="section-label">Hiring Now</span>
               <h2>Top Companies</h2>
             </div>
-            <Link to="/companies" className="btn btn-outline btn-sm">All Companies <ArrowRight size={14} /></Link>
+            <Link to="/companies" className="btn btn-outline btn-sm home-outline-btn">
+              All Companies <ArrowRight size={14} />
+            </Link>
           </div>
           <div className="companies-grid">
             {topCompanies.map(c => <CompanyCard key={c._id || c.id} company={c} />)}
@@ -167,7 +367,7 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="section">
+      <section className="section home-section home-section--deep">
         <div className="container">
           <div className="section-header">
             <span className="section-label">Success Stories</span>
@@ -181,12 +381,12 @@ export default function HomePage() {
                     <Star key={i} size={14} className={i < t.rating ? 'star-filled' : 'star-empty'} fill={i < t.rating ? 'currentColor' : 'none'} />
                   ))}
                 </div>
-                <p className="testimonial-quote">"{t.quote}"</p>
+                <p className="testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
                 <div className="testimonial-author">
                   <img src={t.photo} alt={t.name} className="avatar avatar-sm" />
                   <div>
-                    <p className="font-semibold text-sm">{t.name}</p>
-                    <p className="text-xs text-muted">{t.title} · {t.company}</p>
+                    <p className="font-semibold text-sm testimonial-name">{t.name}</p>
+                    <p className="text-xs testimonial-role">{t.title} · {t.company}</p>
                   </div>
                 </div>
               </div>
@@ -198,13 +398,14 @@ export default function HomePage() {
       {/* CTA */}
       <section className="cta-section">
         <div className="container cta-inner">
-          <div>
+          <div className="cta-copy">
+            <span className="section-label">Start Today</span>
             <h2>Ready to Take the Next Step?</h2>
             <p>Join thousands of Ethiopians who found their perfect job through JobConnect.</p>
           </div>
           <div className="cta-actions">
-            <Link to="/register" className="btn btn-primary btn-lg">Get Started Free</Link>
-            <Link to="/employer/jobs/create" className="btn btn-outline btn-lg" style={{ borderColor: 'white', color: 'white' }}>Post a Job</Link>
+            <Link to="/register" className="btn btn-lg cta-primary-btn">Get Started Free</Link>
+            <Link to="/employer/jobs/create" className="btn btn-outline btn-lg cta-secondary-btn">Post a Job</Link>
           </div>
         </div>
       </section>
