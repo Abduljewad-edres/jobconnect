@@ -55,7 +55,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok', message: 'JobConne
 app.use('/api', (req, res) => res.status(404).json({ success: false, error: 'Route not found' }));
 
 // Serve built frontend if present (single-service), otherwise run as standalone API
-const distPath = path.join(__dirname, '..', 'dist');
+const distPath = path.join(__dirname, '..', 'client', 'dist');
 const indexHtmlPath = path.join(distPath, 'index.html');
 if (fs.existsSync(indexHtmlPath)) {
   app.use(express.static(distPath));
