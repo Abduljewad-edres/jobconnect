@@ -1,9 +1,13 @@
 /**
  * Central API client for JobConnect
- * All requests go through /api which is proxied to the Express server in development
+ * Uses VITE_API_URL when deployed independently from the backend,
+ * or falls back to /api (Vite dev proxy / same-origin deploy).
  */
 
-const BASE_URL = '/api';
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const BASE_URL = rawApiUrl
+  ? (rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`)
+  : '/api';
 
 const getToken = () => localStorage.getItem('jc-token');
 
@@ -22,7 +26,7 @@ const request = async (method, path, body = null) => {
   try {
     res = await fetch(`${BASE_URL}${path}`, options);
   } catch {
-    throw new Error('Cannot reach the server. Make sure the backend is running on port 5000.');
+    throw new Error('Cannot reach the server. Please make sure the backend service is running.');
   }
 
   const text = await res.text();

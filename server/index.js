@@ -11,21 +11,25 @@ const app = express();
 connectDB();
 
 // Middleware
+const clientOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((url) => url.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 const allowedOrigins = [
   'http://localhost:5173',
-  process.env.CLIENT_URL,
-  process.env.RENDER_EXTERNAL_URL,
-]
-  .filter(Boolean)
-  .map((url) => url.replace(/\/$/, ''));
+  'http://127.0.0.1:5173',
+  ...clientOrigins,
+  process.env.RENDER_EXTERNAL_URL ? process.env.RENDER_EXTERNAL_URL.replace(/\/+$/, '') : '',
+].filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
-      return callback(new Error('Not allowed by CORS'));
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
     },
     credentials: true,
   })
@@ -50,7 +54,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok', message: 'JobConne
 // API 404
 app.use('/api', (req, res) => res.status(404).json({ success: false, error: 'Route not found' }));
 
-// Serve built frontend in production (single-service deploy)
+// Serve built frontend if present (single-service), otherwise run as standalone API
 const distPath = path.join(__dirname, '..', 'dist');
 const indexHtmlPath = path.join(distPath, 'index.html');
 if (fs.existsSync(indexHtmlPath)) {
@@ -59,6 +63,7 @@ if (fs.existsSync(indexHtmlPath)) {
     res.sendFile(indexHtmlPath);
   });
 } else {
+  app.get('/', (req, res) => res.json({ status: 'ok', message: 'JobConnect API is running' }));
   app.use((req, res) => res.status(404).json({ success: false, error: 'Route not found' }));
 }
 

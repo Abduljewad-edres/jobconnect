@@ -5,9 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm install --include=dev && npm run build:client && npm install --prefix server",
+    "build": "vite build",
     "build:client": "vite build",
-    "render-build": "npm run build",
     "start": "npm --prefix server start",
     "lint": "eslint .",
     "preview": "vite preview"

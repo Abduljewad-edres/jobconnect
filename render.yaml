@@ -1,9 +1,11 @@
 services:
+  # Independent Backend API Service
   - type: web
-    name: jobconnect
+    name: jobconnect-api
     runtime: node
+    rootDir: server
     plan: free
-    buildCommand: npm run render-build
+    buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
@@ -13,4 +15,20 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
+      - key: CLIENT_URL
+        sync: false
 
+  # Independent Frontend Static Site
+  - type: web
+    name: jobconnect-client
+    runtime: static
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        sync: false
