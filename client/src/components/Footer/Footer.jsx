@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Briefcase, Send, Mail, Phone, MapPin } from 'lucide-react';
+import { Send, Mail, Phone, MapPin } from 'lucide-react';
 import { adminAPI } from '../../services/api';
+import BrandLogo from '../BrandLogo/BrandLogo';
 import './Footer.css';
 
 const IconFacebook = () => (
@@ -55,7 +56,7 @@ export default function Footer() {
         <div className="footer-brand">
           <Link to="/" className="footer-logo">
             <span className="footer-logo-icon" aria-hidden="true">
-              <Briefcase size={15} />
+              <BrandLogo size={32} />
             </span>
             <span>Job<strong>Connect</strong></span>
           </Link>

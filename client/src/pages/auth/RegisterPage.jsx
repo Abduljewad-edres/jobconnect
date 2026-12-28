@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Briefcase, User, Building2, Eye, EyeOff, Clock, CheckCircle } from 'lucide-react';
+import { User, Building2, Eye, EyeOff, Clock, CheckCircle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { isValidEmail } from '../../utils/helpers';
+import BrandLogo from '../../components/BrandLogo/BrandLogo';
 import './AuthPage.css';
 
 export default function RegisterPage() {
@@ -125,10 +126,10 @@ export default function RegisterPage() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <div className="auth-logo">
-          <Briefcase size={28} />
+        <Link to="/" className="auth-logo">
+          <BrandLogo size={36} />
           <span>Job<strong>Connect</strong></span>
-        </div>
+        </Link>
 
         <h1>Create Your Account</h1>
         <p className="auth-subtitle">Join thousands of professionals on JobConnect</p>

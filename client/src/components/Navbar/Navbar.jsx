@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Briefcase, Menu, X, Moon, Sun, Bell, ChevronDown, User, LogOut, LayoutDashboard } from 'lucide-react';
+import { Menu, X, Moon, Sun, Bell, ChevronDown, User, LogOut, LayoutDashboard } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import BrandLogo from '../BrandLogo/BrandLogo';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -29,7 +30,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link to="/" className="navbar-logo">
           <span className="navbar-logo-icon" aria-hidden="true">
-            <Briefcase size={16} />
+            <BrandLogo size={34} />
           </span>
           <span>Job<strong>Connect</strong></span>
         </Link>

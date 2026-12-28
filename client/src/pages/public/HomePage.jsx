@@ -4,6 +4,7 @@ import { ArrowRight, Users, Briefcase, Building2, TrendingUp, Star } from 'lucid
 import SearchBar from '../../components/SearchBar/SearchBar';
 import JobCard from '../../components/JobCard/JobCard';
 import CompanyCard from '../../components/CompanyCard/CompanyCard';
+import BrandLogo from '../../components/BrandLogo/BrandLogo';
 import { jobsAPI, companiesAPI, categoriesAPI } from '../../services/api';
 import categoriesData from '../../data/categories.json';
 import testimonialsData from '../../data/testimonials.json';
@@ -46,31 +47,7 @@ const HERO_SLIDES = [
 ];
 
 function BrandMark({ className = '' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 40 28"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path
-        d="M5 20V8.5C5 6.567 6.567 5 8.5 5H11.5C12.7 5 13.816 5.616 14.455 6.633L21.545 17.867C22.184 18.884 23.3 19.5 24.5 19.5H27.5C29.433 19.5 31 17.933 31 16V8"
-        stroke="currentColor"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M9 12V19.5C9 21.433 10.567 23 12.5 23H15.5C16.7 23 17.816 22.384 18.455 21.367L25.545 10.133C26.184 9.116 27.3 8.5 28.5 8.5H31.5C33.433 8.5 35 10.067 35 12V20"
-        stroke="currentColor"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.78"
-      />
-    </svg>
-  );
+  return <BrandLogo variant="mark" className={className} />;
 }
 
 export default function HomePage() {
