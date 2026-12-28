@@ -1,16 +1,46 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Mail, Phone, MapPin, Send, ChevronDown, ChevronUp } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { isValidEmail } from '../../utils/helpers';
+import { adminAPI } from '../../services/api';
 import settingsData from '../../data/settings.json';
 import './ContactPage.css';
 
+const DEFAULT_CONTACT = {
+  heroTitle: 'Contact JobConnect',
+  heroSubtitle: "Have a question or need help? We're here for you.",
+  email: settingsData.email,
+  phone: settingsData.phone,
+  address: settingsData.address,
+  hours: '',
+  faq: settingsData.faq || [],
+};
+
 export default function ContactPage() {
   const { addToast } = useApp();
+  const [contactInfo, setContactInfo] = useState(DEFAULT_CONTACT);
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
+
+  useEffect(() => {
+    adminAPI.getSettings()
+      .then(d => {
+        const g = d.settings?.general || {};
+        const c = d.settings?.contact || {};
+        setContactInfo({
+          heroTitle: c.heroTitle || DEFAULT_CONTACT.heroTitle,
+          heroSubtitle: c.heroSubtitle || DEFAULT_CONTACT.heroSubtitle,
+          email: c.email || g.email || DEFAULT_CONTACT.email,
+          phone: c.phone || g.phone || DEFAULT_CONTACT.phone,
+          address: c.address || g.address || DEFAULT_CONTACT.address,
+          hours: c.hours || '',
+          faq: Array.isArray(c.faq) && c.faq.length ? c.faq : DEFAULT_CONTACT.faq,
+        });
+      })
+      .catch(() => {});
+  }, []);
 
   const validate = () => {
     const e = {};
@@ -36,8 +66,8 @@ export default function ContactPage() {
       <section className="contact-hero">
         <div className="container">
           <span className="section-label">Get in Touch</span>
-          <h1>Contact JobConnect</h1>
-          <p>Have a question or need help? We're here for you.</p>
+          <h1>{contactInfo.heroTitle}</h1>
+          <p>{contactInfo.heroSubtitle}</p>
         </div>
       </section>
 
@@ -45,9 +75,14 @@ export default function ContactPage() {
         {/* Info cards */}
         <div className="contact-info-grid">
           {[
-            { icon: <Mail size={22} />, label: 'Email Us', value: settingsData.email, href: `mailto:${settingsData.email}` },
-            { icon: <Phone size={22} />, label: 'Call Us', value: settingsData.phone, href: `tel:${settingsData.phone}` },
-            { icon: <MapPin size={22} />, label: 'Visit Us', value: settingsData.address, href: '#' },
+            { icon: <Mail size={22} />, label: 'Email Us', value: contactInfo.email, href: `mailto:${contactInfo.email}` },
+            { icon: <Phone size={22} />, label: 'Call Us', value: contactInfo.phone, href: `tel:${contactInfo.phone}` },
+            {
+              icon: <MapPin size={22} />,
+              label: 'Visit Us',
+              value: contactInfo.hours ? `${contactInfo.address} · ${contactInfo.hours}` : contactInfo.address,
+              href: '#',
+            },
           ].map((item, i) => (
             <a key={i} href={item.href} className="contact-info-card card card-hover">
               <div className="contact-info-icon">{item.icon}</div>
@@ -68,7 +103,7 @@ export default function ContactPage() {
                 <Send size={18} />
                 <div>
                   <strong>Message sent!</strong>
-                  <p className="text-sm">We'll get back to you within 24 hours.</p>
+                  <p className="text-sm">We&apos;ll get back to you within 24 hours.</p>
                 </div>
               </div>
             ) : (
@@ -106,7 +141,7 @@ export default function ContactPage() {
           <div>
             <h2 style={{ marginBottom: '1.25rem' }}>Frequently Asked Questions</h2>
             <div className="faq-list">
-              {settingsData.faq.map((item, i) => (
+              {contactInfo.faq.map((item, i) => (
                 <div key={i} className={`faq-item card ${openFaq === i ? 'open' : ''}`}>
                   <button className="faq-question" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
                     <span>{item.q}</span>

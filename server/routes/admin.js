@@ -339,12 +339,13 @@ router.get('/settings', async (req, res) => {
 // PUT /api/admin/settings — save all settings (admin only)
 router.put('/settings', protect, requireRole('admin'), async (req, res) => {
   try {
-    const { general, socials } = req.body;
+    const { general, socials, contact } = req.body;
     const upsert = async (key, value) => {
       await Setting.findOneAndUpdate({ key }, { value }, { upsert: true, new: true });
     };
     if (general) await upsert('general', general);
     if (socials) await upsert('socials', socials);
+    if (contact) await upsert('contact', contact);
     res.json({ success: true, message: 'Settings saved' });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });

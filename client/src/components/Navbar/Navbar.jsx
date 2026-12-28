@@ -41,6 +41,7 @@ export default function Navbar() {
           <li><NavLink to="/companies">Companies</NavLink></li>
           <li><NavLink to="/career-resources">Resources</NavLink></li>
           <li><NavLink to="/about">About</NavLink></li>
+          <li><NavLink to="/contact">Contact</NavLink></li>
         </ul>
 
         {/* Actions */}
