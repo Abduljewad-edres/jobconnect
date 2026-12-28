@@ -1,10 +1,10 @@
 {
   "siteName": "JobConnect",
   "tagline": "Connect. Apply. Grow.",
-  "description": "Ethiopia's smart job portal connecting talented candidates with great companies.",
+  "description": " smart job portal connecting talented candidates with great companies.",
   "email": "hello@jobconnect.et",
-  "phone": "+251 11 234 5678",
-  "address": "Bole Road, Addis Ababa, Ethiopia",
+  "phone": "+251 00000000",
+  "address": " Jimma, Ethiopia",
   "socialMedia": {
     "facebook": "https://facebook.com/jobconnectet",
     "twitter": "https://twitter.com/jobconnectet",
@@ -12,11 +12,11 @@
     "telegram": "https://t.me/jobconnectet"
   },
   "stats": {
-    "totalJobs": 654,
-    "totalCompanies": 128,
-    "totalCandidates": 12400,
-    "totalApplications": 38500,
-    "successfulHires": 4200
+    "totalJobs": 25,
+    "totalCompanies": 20,
+    "totalCandidates": 60,
+    "totalApplications": 130,
+    "successfulHires": 45
   },
   "faq": [
     {
