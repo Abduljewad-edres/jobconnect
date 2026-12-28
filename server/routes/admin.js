@@ -8,6 +8,13 @@ const Category = require('../models/Category');
 const Setting = require('../models/Setting');
 const { protect, requireRole } = require('../middleware/auth');
 
+// Keep company's openJobs counter in sync with active jobs
+async function syncCompanyOpenJobs(companyId) {
+  if (!companyId) return;
+  const openCount = await Job.countDocuments({ companyId, active: true });
+  await Company.findByIdAndUpdate(companyId, { openJobs: openCount });
+}
+
 // ─── Stats ──────────────────────────────────────────────────────────────────
 // GET /api/admin/stats
 router.get('/stats', protect, requireRole('admin'), async (req, res) => {
@@ -132,7 +139,8 @@ router.get('/jobs', protect, requireRole('admin'), async (req, res) => {
 // DELETE /api/admin/jobs/:id — admin can delete any job
 router.delete('/jobs/:id', protect, requireRole('admin'), async (req, res) => {
   try {
-    await Job.findByIdAndDelete(req.params.id);
+    const job = await Job.findByIdAndDelete(req.params.id);
+    await syncCompanyOpenJobs(job?.companyId);
     res.json({ success: true, message: 'Job deleted' });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
@@ -144,6 +152,7 @@ router.put('/jobs/:id', protect, requireRole('admin'), async (req, res) => {
   try {
     const job = await Job.findByIdAndUpdate(req.params.id, req.body, { new: true });
     if (!job) return res.status(404).json({ success: false, error: 'Job not found' });
+    await syncCompanyOpenJobs(job.companyId);
     res.json({ success: true, job });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
@@ -241,21 +250,31 @@ router.put('/companies/:id/approve', protect, requireRole('admin'), async (req, 
   }
 });
 
-// PUT /api/admin/jobs/:id/assign-company — assign a job to a company
+// PUT /api/admin/jobs/:id/assign-company — assign (or unassign) a job to a company
 router.put('/jobs/:id/assign-company', protect, requireRole('admin'), async (req, res) => {
   try {
     const { companyId } = req.body;
-    const company = await Company.findById(companyId);
-    if (!company) return res.status(404).json({ success: false, error: 'Company not found' });
-    const job = await Job.findByIdAndUpdate(
-      req.params.id,
-      { companyId: company._id, companyName: company.name, companyLogo: company.logo },
-      { new: true }
-    );
-    if (!job) return res.status(404).json({ success: false, error: 'Job not found' });
-    // Update openJobs count
-    const openCount = await Job.countDocuments({ companyId: company._id, active: true });
-    await Company.findByIdAndUpdate(companyId, { openJobs: openCount });
+    const existingJob = await Job.findById(req.params.id);
+    if (!existingJob) return res.status(404).json({ success: false, error: 'Job not found' });
+
+    const prevCompanyId = existingJob.companyId;
+    let updateFields;
+
+    if (!companyId) {
+      updateFields = { $unset: { companyId: '', companyName: '', companyLogo: '' } };
+    } else {
+      const company = await Company.findById(companyId);
+      if (!company) return res.status(404).json({ success: false, error: 'Company not found' });
+      updateFields = { companyId: company._id, companyName: company.name, companyLogo: company.logo };
+    }
+
+    const job = await Job.findByIdAndUpdate(req.params.id, updateFields, { new: true });
+
+    await Promise.all([
+      syncCompanyOpenJobs(prevCompanyId),
+      syncCompanyOpenJobs(companyId),
+    ]);
+
     res.json({ success: true, job });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });

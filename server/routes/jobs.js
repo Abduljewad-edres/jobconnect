@@ -92,7 +92,10 @@ router.post('/', protect, requireRole('employer', 'admin'), async (req, res) => 
         error: 'Your employer account is pending admin approval. You cannot post jobs yet.',
       });
     }
-    const body = req.body;
+    const body = { ...req.body };
+    if (!body.title || !String(body.title).trim()) {
+      return res.status(400).json({ success: false, error: 'Job title is required' });
+    }
     // Parse line-separated strings into arrays if provided as strings
     const toArray = (val) => {
       if (Array.isArray(val)) return val;
@@ -113,6 +116,9 @@ router.post('/', protect, requireRole('employer', 'admin'), async (req, res) => 
     // Admins can pass an explicit companyId in the body
     if (req.user.role === 'admin' && body.companyId) {
       company = await Company.findById(body.companyId);
+      if (!company) {
+        return res.status(404).json({ success: false, error: 'Selected company not found' });
+      }
     }
 
     const jobData = {
@@ -124,14 +130,18 @@ router.post('/', protect, requireRole('employer', 'admin'), async (req, res) => 
       skills: toCommaSplit(body.skills),
       employerId: req.user.id,
       postedDate: new Date().toISOString().split('T')[0],
-      active: true,
+      active: body.active !== undefined ? Boolean(body.active) : true,
     };
 
-    // Auto-fill company fields if we found an approved company
+    // Auto-fill company fields if linked, or strip empty companyId so Mongoose does not fail casting ""
     if (company) {
       jobData.companyId = company._id;
       jobData.companyName = company.name;
       jobData.companyLogo = company.logo;
+    } else {
+      delete jobData.companyId;
+      delete jobData.companyName;
+      delete jobData.companyLogo;
     }
 
     const job = await Job.create(jobData);
